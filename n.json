@@ -1,0 +1,27 @@
+{
+    "data":[
+{
+    "name":"niru",
+    "dept":"IT",
+    "id":"1"
+},
+
+{
+    "name":"pooju",
+    "dept":"IT",
+    "id":"2"
+},
+
+{
+    "name":"sathish",
+    "dept":"IT",
+    "id":"3"
+},
+
+{
+    "name":"saravana",
+    "dept":"IT",
+    "id":"4"
+}
+]
+}
