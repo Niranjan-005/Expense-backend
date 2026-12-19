@@ -9,7 +9,8 @@ require('dotenv').config();
 
 
 const app= express();
-app.use(cors({origin:["vercel link"]}));
+// app.use(cors({origin:["vercel link"]}));
+app.use(cors())
 
 const PORT=process.env.PORT;
 app.listen(PORT);
@@ -253,6 +254,41 @@ app.delete("/product/:id", async (req, res) => {
 //     console.log(req.body);
 
 // })
+
+const ExpenseSchema = new mongoose.Schema(
+    {
+        ID:{type:Number, unique:true} ,
+        Category: String,
+        Name: String,
+        Price: Number
+    }
+)
+
+const Expense = mongoose.model("Expense",ExpenseSchema)
+
+app.post('/expense', async (req,res)=>{
+    const ex = await Expense.create(req.body)
+    console.log(req.body)
+})
+
+app.get('/expense', async (req,res)=>{
+    const ex = await Expense.find()
+    res.send(ex)
+})
+
+app.put('/expense/:ID', async (req,res)=>{
+    const ex = await Expense.findOneAndUpdate( 
+        { ID: req.params.ID },
+        req.body,
+        { new: true })
+    res.json(ex)
+})
+
+app.delete('/expense/:ID', async (req,res)=>{
+    const ex = await Expense.findOneAndDelete( 
+        { ID: req.params.ID })
+})
+
 
 
 
